@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#252045"
+        android:pathData="M54,3 A51,51 0,1 0,54 105 A51,51 0,1 0,54 3Z" />
+    <path android:fillColor="#C4B2FF"
+        android:pathData="M54,35 A19,19 0,1 0,54 73 A19,19 0,1 0,54 35Z" />
+    <group android:pivotX="54" android:pivotY="54" android:rotation="-30">
+        <path android:strokeColor="#E9E2FF" android:strokeWidth="3"
+            android:pathData="M20,54 A34,10 0,1 0,88 54 A34,10 0,1 0,20 54Z" />
+    </group>
+    <path android:fillColor="#F5BEB5"
+        android:pathData="M80,28 A4,4 0,1 0,80 36 A4,4 0,1 0,80 28Z" />
+</vector>
