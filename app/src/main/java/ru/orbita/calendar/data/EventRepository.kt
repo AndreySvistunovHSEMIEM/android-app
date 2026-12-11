@@ -2,6 +2,7 @@ package ru.orbita.calendar.data
 
 import android.util.AtomicFile
 import java.io.File
+import java.io.IOException
 import java.nio.charset.StandardCharsets.UTF_8
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -33,13 +34,13 @@ class LocalEventRepository(file: File) : EventRepository {
         try {
             stream.write(bytes)
             stream.fd.sync()
-            file.finishWrite(stream)
-            if (!file.readFully().contentEquals(bytes)) {
-                throw java.io.IOException("Unable to verify calendar write")
-            }
-        } catch (error: java.io.IOException) {
+        } catch (error: IOException) {
             file.failWrite(stream)
             throw error
+        }
+        file.finishWrite(stream)
+        if (!file.readFully().contentEquals(bytes)) {
+            throw IOException("Unable to verify calendar write")
         }
     }
 }

@@ -36,7 +36,7 @@ object CalendarExport {
     }
 
     private fun escape(text: String) = text.replace("\\", "\\\\")
-        .replace(Regex("\\r\\n|\\r|\\n"), "\\n")
+        .replace(Regex("\\r\\n|\\r|\\n")) { "\\n" }
         .replace(",", "\\,").replace(";", "\\;")
 
     private fun fold(line: String): String = buildString {
