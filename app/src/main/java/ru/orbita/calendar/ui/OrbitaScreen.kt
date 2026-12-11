@@ -125,7 +125,7 @@ fun OrbitaScreen(model: CalendarViewModel) {
                     text = { Text("Новое событие") },
                     icon = { Symbol(Glyph.PLUS, MaterialTheme.colorScheme.onPrimary) },
                     onClick = { model.edit() },
-                    modifier = Modifier.testTag("new-event"),
+                    modifier = Modifier.testTag("new-event").semantics { contentDescription = "Новое событие" },
                     containerColor = Lilac,
                     contentColor = MaterialTheme.colorScheme.onPrimary
                 )
@@ -252,7 +252,7 @@ private fun CalendarContent(state: CalendarState, model: CalendarViewModel) {
             }
             filtered.groupBy(Event::date).forEach { (day, events) ->
                 item("group:$day") {
-                    Text(day.display("EEEE, d MMMM yyyy"), color = Muted, style = MaterialTheme.typography.labelLarge)
+                    Text(day.fullDayLabel(), color = Muted, style = MaterialTheme.typography.labelLarge)
                 }
                 eventRows(events, model::edit)
             }
@@ -283,7 +283,7 @@ private fun DateBanner(day: LocalDate, count: Int, today: Boolean) {
         OrbitPlanet(Modifier.align(Alignment.CenterEnd).fillMaxWidth(.42f).size(height = 110.dp, width = 140.dp))
         Column(Modifier.fillMaxWidth(.61f).padding(start = 16.dp, top = 9.dp, bottom = 11.dp)) {
             Text(caption, style = MaterialTheme.typography.labelLarge, color = Lilac)
-            Text(day.display("d MMMM"), style = MaterialTheme.typography.headlineLarge, color = Ink)
+            Text(day.dayLabel(), style = MaterialTheme.typography.headlineLarge, color = Ink)
             Text(eventCount(count), style = MaterialTheme.typography.bodyMedium, color = Muted)
         }
     }

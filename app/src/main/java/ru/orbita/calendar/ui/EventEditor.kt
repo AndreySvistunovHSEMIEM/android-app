@@ -98,7 +98,7 @@ internal fun EventEditor(
                 keyboardActions = KeyboardActions(onDone = { focus.clearFocus() })
             )
 
-            FieldButton("Дата", event.date.display("d MMMM yyyy"), !writing, Modifier.fillMaxWidth()) {
+            FieldButton("Дата", "${event.date.dayLabel()} ${event.date.year}", !writing, Modifier.fillMaxWidth()) {
                 focus.clearFocus()
                 val date = event.date
                 DatePickerDialog(context, { _, year, month, day ->

@@ -91,7 +91,7 @@ private fun weekLabel(days: List<LocalDate>): String {
     val start = days.first()
     val end = days.last()
     return if (YearMonth.from(start) == YearMonth.from(end)) {
-        "${start.dayOfMonth}–${end.display("d MMMM")}"
+        "${start.dayOfMonth}–${end.dayLabel()}"
     } else {
         "${start.display("d MMM")} – ${end.display("d MMM")}"
     }
@@ -113,7 +113,7 @@ private fun DayCell(
         inPeriod -> Ink
         else -> Muted
     }
-    val description = date.display("EEEE, d MMMM yyyy") + if (today) ", сегодня" else ""
+    val description = date.fullDayLabel() + if (today) ", сегодня" else ""
     Column(
         modifier.padding(horizontal = 1.dp, vertical = 1.dp)
             .clip(RoundedCornerShape(13.dp))

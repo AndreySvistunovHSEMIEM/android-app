@@ -39,6 +39,15 @@ internal val clockFormat = DateTimeFormatter.ofPattern("HH:mm", Locale.ROOT)
 internal fun LocalDate.display(pattern: String): String =
     format(DateTimeFormatter.ofPattern(pattern, russian)).replaceFirstChar { it.titlecase(russian) }
 
+private val monthsInGenitive = listOf(
+    "января", "февраля", "марта", "апреля", "мая", "июня",
+    "июля", "августа", "сентября", "октября", "ноября", "декабря"
+)
+
+internal fun LocalDate.dayLabel(): String = "$dayOfMonth ${monthsInGenitive[monthValue - 1]}"
+
+internal fun LocalDate.fullDayLabel(): String = "${display("EEEE")}, ${dayLabel()} $year"
+
 @Composable
 fun OrbitaTheme(content: @Composable () -> Unit) {
     val typography = Typography(
