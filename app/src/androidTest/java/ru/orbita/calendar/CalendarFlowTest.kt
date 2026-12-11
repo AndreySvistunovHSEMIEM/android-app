@@ -36,7 +36,8 @@ class CalendarFlowTest {
 
             compose.onNodeWithTag("event-title").performTextInput("Наблюдение Луны")
             compose.onNodeWithText("Сохранить событие").performClick()
-            waitForText("Наблюдение Луны")
+            waitForText("События дня")
+            compose.onNodeWithText("Наблюдение Луны").assertIsDisplayed()
         }
         ActivityScenario.launch(MainActivity::class.java).use {
             waitForText("Наблюдение Луны")
