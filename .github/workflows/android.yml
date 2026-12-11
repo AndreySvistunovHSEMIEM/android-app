@@ -49,10 +49,7 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: |
-            ./gradlew --no-daemon connectedDebugAndroidTest
-            mkdir -p build/acceptance-screenshots
-            for name in 01-calendar.png 02-validation.png 03-after-relaunch.png; do adb exec-out run-as ru.orbita.calendar cat "files/$name" > "build/acceptance-screenshots/$name"; done
+          script: bash .github/scripts/android-ui.sh
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
@@ -61,5 +58,4 @@ jobs:
             app/build/outputs/apk/debug/app-debug.apk
             app/build/reports/tests/testDebugUnitTest/
             app/build/reports/lint-results-debug.html
-            app/build/reports/androidTests/connected/
             build/acceptance-screenshots/
