@@ -1,3 +1,17 @@
 # Результаты проверок
 
-Команды воспроизводимой проверки указаны в [README](../README.md). Статус выполнения виден в [GitHub Actions](https://github.com/AndreySvistunovHSEMIEM/android-app/actions).
+Проверка прошла 11 декабря 2026 года в GitHub Actions на чистой копии коммита `cb42ab8`. Среда сборки — Ubuntu 24.04, Temurin 17.0.21, Gradle 8.11.1 и Android SDK 36. UI-тесты запущены на профиле Pixel 6 с Android 16, Google APIs, x86_64.
+
+| Проверка | Команда | Результат |
+| --- | --- | --- |
+| Правила событий, поиск, JSON и iCalendar | `./gradlew testDebugUnitTest` | 9 тестов прошли |
+| Сборка приложений и статическая проверка | `./gradlew lintDebug assembleDebug assembleDebugAndroidTest` | Оба APK собраны, Lint завершился без ошибок |
+| Сохранение, ошибка ввода и фильтр | `bash .github/scripts/android-ui.sh` на чистом эмуляторе после сборки обоих APK | 2 UI-теста прошли. Пустое название отклонено, событие осталось после повторного открытия Activity, фильтр скрыл события других категорий |
+
+Команда CI устанавливает оба APK и запускает инструментацию через `adb`. Для локального запуска тестов используйте команду из [README](../README.md). APK, полный вывод тестов и отчёт Lint доступны в артефакте `orbita-verification`. [Запуск GitHub Actions](https://github.com/AndreySvistunovHSEMIEM/android-app/actions/runs/48772298367)
+
+Финальный APK также проверен на локальном эмуляторе Android 16 (ARM64). Приложение показало демонстрационные события и отклонило пустое название. Новое событие появилось в календаре, было записано в локальный файл и осталось в календаре после `adb shell am force-stop` и нового запуска.
+
+SHA-256 проверенного APK — `320c68d55170dd5461cfa497f692f93372cf9606a2a12d3e684939365cfd3326`.
+
+[Скриншоты приёмки](screenshots/README.md)
